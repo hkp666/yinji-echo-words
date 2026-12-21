@@ -4,23 +4,23 @@
   "appId": "com.yinji.echowords",
   "version": "1.6.0",
   "versionCode": 10600,
-  "buildId": "20261221T045054Z",
+  "buildId": "20261221T124234Z",
   "channel": "stable",
-  "releasedAt": "2026-12-21T04:50:54.978Z",
+  "releasedAt": "2026-12-21T12:42:34.815Z",
   "releasedOn": "2026-12-21",
   "notes": [
     "版本管理：package.json 的 version 成为唯一事实来源，npm run version:sync 把它同步到 version.json、yinji/version.js、sw.js 的缓存名和 Android 的 versionName / versionCode，npm run version:check 负责校验有没有漏同步。",
     "自动更新：打开应用、切回前台、恢复联网、每隔 30 分钟各检查一次线上 version.json；发现新版就换掉 Service Worker 的旧缓存并提示「立即更新」，不用自己去找新包。",
     "主动更新：设置页新增「版本与更新」卡片，显示当前版本、构建号、更新渠道和上次检查时间，可随时点「检查更新」，也可以关掉自动检查、跳过某个版本。",
     "更新提示条：发现新版时页面顶部浮出一条提示，可以直接更新、稍后再说或跳过这一版。",
-    "Android 更新入口：安装包里读到新版后给出安装包固定下载地址 Yinji-android.apk，下载安装即覆盖升级（需同一签名）。",
-    "发布流水线：.github/workflows/release.yml 在推送 v* tag 时校验版本号、跑测试、建 Release 并附上网页包与本版更新说明；pages.yml 在 main 推送时把网页版部署到 GitHub Pages，给自动更新一个稳定地址。",
+    "Android 更新入口：安装包里读到新版后给出对应 APK 的下载地址与 SHA-256，下载安装即覆盖升级（需同一签名）。",
+    "发布流水线：.github/workflows/release.yml 在推送 v* tag 时校验版本号、跑测试、打包网页版,自动建 Release 并附上网页包与本版更新说明；pages.yml 在 main 分支推送时把 dist/web（含新的 version.json）部署到 GitHub Pages，给自动更新一个稳定的线上地址。安装包签名材料不入库，需本地构建后手动上传到 Release 并改名为 Yinji-android.apk。",
     "新增 docs/VERSIONING.md：版本规则、发版流程、回滚办法。",
     "新增 docs/GITHUB.md：仓库初始化、GitHub Pages 与 Release 的配置步骤。"
   ],
   "web": {
-    "url": "",
-    "zip": ""
+    "url": "https://hkp666.github.io/yinji-echo-words/",
+    "zip": "https://github.com/hkp666/yinji-echo-words/releases/download/v1.6.0/Yinji-1.6.0-web.zip"
   },
   "android": {
     "version": "1.5.0",
@@ -28,13 +28,13 @@
     "file": "Yinji-1.5.0.apk",
     "bytes": 137788366,
     "sha256": "aa4806c0d53d55f1b192545cf035c69266765f5d4db3a43e5fdf718c277a88c3",
-    "url": "./release/Yinji-1.5.0.apk",
-    "latestUrl": "./release/Yinji-1.5.0.apk"
+    "url": "https://github.com/hkp666/yinji-echo-words/releases/download/v1.5.0/Yinji-1.5.0.apk",
+    "latestUrl": "https://github.com/hkp666/yinji-echo-words/releases/latest/download/Yinji-android.apk"
   },
   "repo": {
-    "owner": "",
+    "owner": "hkp666",
     "name": "yinji-echo-words",
-    "url": "",
-    "releases": ""
+    "url": "https://github.com/hkp666/yinji-echo-words",
+    "releases": "https://github.com/hkp666/yinji-echo-words/releases"
   }
 }

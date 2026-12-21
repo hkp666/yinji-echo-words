@@ -2,7 +2,7 @@
  * 在线优先、断网兜底：先请求最新文件并顺手放进缓存，断网时回到最近一次成功缓存的版本。
  * 发布新版本时把 CACHE_NAME 的版本号加一，即可清掉旧缓存。
  */
-const CACHE_NAME = "yinji-v1.6.0-20261221T045054Z";
+const CACHE_NAME = "yinji-v1.6.0-20261221T124234Z";
 const CORE_ASSETS = [
   './',
   './index.html',
