@@ -1,0 +1,50 @@
+{
+  "id": "./index.html",
+  "name": "折月 · 把散落的月光折回天上",
+  "short_name": "折月",
+  "description": "一款治愈系等距视错觉解谜游戏：转动月轮，让分开的回廊在画面里接上，陪提灯的小灯走过折起来的台阶，把月光送回天上。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a1026",
+  "theme_color": "#10162f",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "继续旅程",
+      "short_name": "继续",
+      "description": "回到上一次走过的回廊",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

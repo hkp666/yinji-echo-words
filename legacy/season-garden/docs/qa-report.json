@@ -1,0 +1,1111 @@
+{
+  "startedAt": "2026-12-16T12:15:25.361Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "steps": [
+    {
+      "name": "1. 封面与基础布局（桌面）",
+      "at": "2026-12-16T12:15:27.932Z"
+    },
+    {
+      "name": "2. 开始新游戏与季节开场",
+      "at": "2026-12-16T12:15:27.936Z"
+    },
+    {
+      "name": "3. 春季庭院：读取布局并种下解",
+      "at": "2026-12-16T12:15:29.820Z"
+    },
+    {
+      "name": "4. 进度保存与继续游戏",
+      "at": "2026-12-16T12:15:36.702Z"
+    },
+    {
+      "name": "5. 植物详情、移栽与帮助/图鉴/日记",
+      "at": "2026-12-16T12:15:36.994Z"
+    },
+    {
+      "name": "6. 环境音开关",
+      "at": "2026-12-16T12:15:42.190Z"
+    },
+    {
+      "name": "7. 夏季：收季、新植物与订单",
+      "at": "2026-12-16T12:15:42.563Z"
+    },
+    {
+      "name": "8. 秋季与冬季：一路走到结局",
+      "at": "2026-12-16T12:15:52.805Z"
+    },
+    {
+      "name": "9. 结局页回到日记、封面与再次进入",
+      "at": "2026-12-16T12:16:01.961Z"
+    },
+    {
+      "name": "10. 重新开始四季与新手保护",
+      "at": "2026-12-16T12:16:04.847Z"
+    },
+    {
+      "name": "11. 移动端：390px 与 360px 视口",
+      "at": "2026-12-16T12:16:07.836Z"
+    },
+    {
+      "name": "12. 可安装与离线（Service Worker）",
+      "at": "2026-12-16T12:16:14.129Z"
+    },
+    {
+      "name": "13. 控制台与资源",
+      "at": "2026-12-16T12:16:16.195Z"
+    }
+  ],
+  "checks": [
+    {
+      "ok": true,
+      "message": "封面布局快照",
+      "details": {
+        "viewport": {
+          "w": 1440,
+          "h": 1000
+        },
+        "title": {
+          "x": 136,
+          "y": 145.53125,
+          "w": 592.328125,
+          "h": 438.265625,
+          "right": 728.328125,
+          "bottom": 583.796875
+        },
+        "titleArt": {
+          "x": 778.71875,
+          "y": 45,
+          "w": 525.28125,
+          "h": 639.34375,
+          "right": 1304,
+          "bottom": 684.34375
+        },
+        "titleName": {
+          "x": 136,
+          "y": 190.84375,
+          "w": 592.328125,
+          "h": 115.359375,
+          "right": 728.328125,
+          "bottom": 306.203125
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "banner": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "garden": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "side": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "seeds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cell": null,
+        "settlement": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "scrollY": 0
+      }
+    },
+    {
+      "ok": true,
+      "message": "封面的文字与右侧庭院插画并排呈现",
+      "details": {
+        "viewport": {
+          "w": 1440,
+          "h": 1000
+        },
+        "title": {
+          "x": 136,
+          "y": 145.53125,
+          "w": 592.328125,
+          "h": 438.265625,
+          "right": 728.328125,
+          "bottom": 583.796875
+        },
+        "titleArt": {
+          "x": 778.71875,
+          "y": 45,
+          "w": 525.28125,
+          "h": 639.34375,
+          "right": 1304,
+          "bottom": 684.34375
+        },
+        "titleName": {
+          "x": 136,
+          "y": 190.84375,
+          "w": 592.328125,
+          "h": 115.359375,
+          "right": 728.328125,
+          "bottom": 306.203125
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "banner": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "garden": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "side": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "seeds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cell": null,
+        "settlement": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "scrollY": 0
+      }
+    },
+    {
+      "ok": true,
+      "message": "标题“四季庭院”没有超出文字栏",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "封面没有横向溢出（视口 1440px）",
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1440,
+        "bodyScrollWidth": 1440
+      }
+    },
+    {
+      "ok": true,
+      "message": "春季开场对话框出现",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "新游戏存档为春季、空庭院",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "春季开场已记录为看过",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "初春布局快照",
+      "details": {
+        "viewport": {
+          "w": 1440,
+          "h": 1000
+        },
+        "title": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "titleArt": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "titleName": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "topbar": {
+          "x": 130,
+          "y": 16,
+          "w": 1180,
+          "h": 58,
+          "right": 1310,
+          "bottom": 74
+        },
+        "banner": {
+          "x": 130,
+          "y": 96,
+          "w": 688.09375,
+          "h": 121.21875,
+          "right": 818.09375,
+          "bottom": 217.21875
+        },
+        "garden": {
+          "x": 208.046875,
+          "y": 340.625,
+          "w": 566,
+          "h": 566.0625,
+          "right": 774.046875,
+          "bottom": 906.6875
+        },
+        "side": {
+          "x": 842.09375,
+          "y": 92,
+          "w": 467.90625,
+          "h": 989.796875,
+          "right": 1310,
+          "bottom": 1081.796875
+        },
+        "seeds": {
+          "x": 863.09375,
+          "y": 200.328125,
+          "w": 425.90625,
+          "h": 273,
+          "right": 1289,
+          "bottom": 473.328125
+        },
+        "cell": {
+          "x": 221.046875,
+          "y": 353.625,
+          "w": 100.796875,
+          "h": 100.796875,
+          "right": 321.84375,
+          "bottom": 454.421875
+        },
+        "settlement": {
+          "x": 961.625,
+          "y": 1033.796875,
+          "w": 348.375,
+          "h": 48,
+          "right": 1310,
+          "bottom": 1081.796875
+        },
+        "dock": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "scrollY": 0
+      }
+    },
+    {
+      "ok": true,
+      "message": "桌面端庭院棋盘宽度充足",
+      "details": 566
+    },
+    {
+      "ok": true,
+      "message": "种子篮与来信位于棋盘右侧",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "春 · 细雨 的全部种子已种下并由存档记录",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "春季两封花灵来信都已完成",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "春季示范布局的庭院生机为 24（实际 24）",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "全部来信完成后“收下这一季”按钮进入 ready 状态",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "刷新后封面出现“继续照料小院”",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "继续游戏不会重复春季开场",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "刷新后春季订单完成状态保留",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "点击植物会打开详情面板",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "移栽会清空土地、退回种子并消耗一次移栽机会",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "蕨可以重新种回原位",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "玩法说明内容完整",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "春季图鉴显示 4/8 已认识、4 位未解锁",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "日记显示当前季节与尚未抵达的季节",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "点击环境音按钮会切换并保存设置",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "再次点击环境音按钮恢复原设置",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "进入夏季时解锁薰衣草与多肉",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "夏季存档重置为新庭院",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "图鉴计数更新为 6 / 8",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "夏 · 晴光 的全部种子已种下并由存档记录",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "夏季示范布局的庭院生机为 20（实际 20）",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "结算对话框显示“已收下”与下一季按钮",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "季节切换为 秋 · 晨雾",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "秋季存档正确",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "图鉴计数更新为 7 / 8",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "秋 · 晨雾 的全部种子已种下并由存档记录",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "结算对话框显示“已收下”与下一季按钮",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "季节切换为 冬 · 初雪",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "冬季存档正确",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "图鉴计数更新为 8 / 8",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "冬 · 初雪 的全部种子已种下并由存档记录",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "冬季结算显示外婆的信与“把四季收进日记”",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "结局页显示完整的四季结局与外婆的信",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "结局页展示四季的星级",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "终局存档记录四季结果，每季三星、共 12 颗星",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "结局页显示累计 12 颗星",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "日记显示四季圆满与 12 / 12 颗星",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "四季通关后封面按钮变为“翻开四季的信”",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "刷新后仍可从封面翻开结局信",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "重新开始会先弹出确认框",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "确认后从春季重新开始并清空旧进度",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "未完成来信时收季会得到温和提示",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "重新播种会重置当前季节并退回种子",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "封面（390px）布局快照",
+      "details": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "title": {
+          "x": 18,
+          "y": 24,
+          "w": 354,
+          "h": 389.21875,
+          "right": 372,
+          "bottom": 413.21875
+        },
+        "titleArt": {
+          "x": 18,
+          "y": 437.21875,
+          "w": 354,
+          "h": 403.625,
+          "right": 372,
+          "bottom": 840.84375
+        },
+        "titleName": {
+          "x": 65.203125,
+          "y": 69.3125,
+          "w": 259.59375,
+          "h": 64.265625,
+          "right": 324.796875,
+          "bottom": 133.578125
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "banner": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "garden": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "side": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "seeds": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cell": null,
+        "settlement": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "dock": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "scrollY": 0
+      }
+    },
+    {
+      "ok": true,
+      "message": "移动端封面插画不超宽",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "移动端封面没有横向溢出（视口 390px）",
+      "details": {
+        "width": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "ok": true,
+      "message": "窄屏出现底部快捷种子篮，包含全部种子",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "春 · 细雨 的全部种子已种下并由存档记录",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "移动端可直接用底部种子篮完成整季种植",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "完成全部来信后快捷种子篮出现“收下这一季”",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "手机端可以从快捷种子篮直接进入收季结算",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "庭院（390px）布局快照",
+      "details": {
+        "viewport": {
+          "w": 390,
+          "h": 844
+        },
+        "title": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "titleArt": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "titleName": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "topbar": {
+          "x": 12,
+          "y": 10,
+          "w": 366,
+          "h": 53,
+          "right": 378,
+          "bottom": 63
+        },
+        "banner": {
+          "x": 12,
+          "y": 80,
+          "w": 366,
+          "h": 189.78125,
+          "right": 378,
+          "bottom": 269.78125
+        },
+        "garden": {
+          "x": 25,
+          "y": 396.90625,
+          "w": 340,
+          "h": 340.046875,
+          "right": 365,
+          "bottom": 736.953125
+        },
+        "side": {
+          "x": 12,
+          "y": 826.046875,
+          "w": 366,
+          "h": 933.921875,
+          "right": 378,
+          "bottom": 1759.96875
+        },
+        "seeds": {
+          "x": 26,
+          "y": 927.140625,
+          "w": 338,
+          "h": 249,
+          "right": 364,
+          "bottom": 1176.140625
+        },
+        "cell": {
+          "x": 34,
+          "y": 405.90625,
+          "w": 59.59375,
+          "h": 59.59375,
+          "right": 93.59375,
+          "bottom": 465.5
+        },
+        "settlement": {
+          "x": 121.53125,
+          "y": 1711.96875,
+          "w": 124.046875,
+          "h": 48,
+          "right": 245.578125,
+          "bottom": 1759.96875
+        },
+        "dock": {
+          "x": 8,
+          "y": 742,
+          "w": 374,
+          "h": 102,
+          "right": 382,
+          "bottom": 844
+        },
+        "scrollY": 0
+      }
+    },
+    {
+      "ok": true,
+      "message": "移动端花格尺寸仍便于点击",
+      "details": 59.59375
+    },
+    {
+      "ok": true,
+      "message": "底部快捷种子篮不遮挡棋盘底部（dock bottom=844, garden bottom=736.953125，dock top=742)",
+      "details": {
+        "dock": {
+          "x": 8,
+          "y": 742,
+          "w": 374,
+          "h": 102,
+          "right": 382,
+          "bottom": 844
+        },
+        "garden": {
+          "x": 25,
+          "y": 396.90625,
+          "w": 340,
+          "h": 340.046875,
+          "right": 365,
+          "bottom": 736.953125
+        },
+        "isDockBelowGarden": true
+      }
+    },
+    {
+      "ok": true,
+      "message": "移动端庭院没有横向溢出（视口 390px）",
+      "details": {
+        "width": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390
+      }
+    },
+    {
+      "ok": true,
+      "message": "窄屏封面/庭院（360px）没有横向溢出（视口 360px）",
+      "details": {
+        "width": 360,
+        "scrollWidth": 360,
+        "bodyScrollWidth": 360
+      }
+    },
+    {
+      "ok": true,
+      "message": "庭院（360px）布局快照",
+      "details": {
+        "viewport": {
+          "w": 360,
+          "h": 780
+        },
+        "title": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "titleArt": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "titleName": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "topbar": {
+          "x": 12,
+          "y": 10,
+          "w": 336,
+          "h": 50,
+          "right": 348,
+          "bottom": 60
+        },
+        "banner": {
+          "x": 12,
+          "y": 77,
+          "w": 336,
+          "h": 181.859375,
+          "right": 348,
+          "bottom": 258.859375
+        },
+        "garden": {
+          "x": 25,
+          "y": 385.984375,
+          "w": 310,
+          "h": 310.046875,
+          "right": 335,
+          "bottom": 696.03125
+        },
+        "side": {
+          "x": 12,
+          "y": 785.125,
+          "w": 336,
+          "h": 937.65625,
+          "right": 348,
+          "bottom": 1722.78125
+        },
+        "seeds": {
+          "x": 26,
+          "y": 903.359375,
+          "w": 308,
+          "h": 238,
+          "right": 334,
+          "bottom": 1141.359375
+        },
+        "cell": {
+          "x": 34,
+          "y": 394.984375,
+          "w": 53.59375,
+          "h": 53.59375,
+          "right": 87.59375,
+          "bottom": 448.578125
+        },
+        "settlement": {
+          "x": 121.53125,
+          "y": 1674.78125,
+          "w": 124.046875,
+          "h": 48,
+          "right": 245.578125,
+          "bottom": 1722.78125
+        },
+        "dock": {
+          "x": 8,
+          "y": 678,
+          "w": 344,
+          "h": 102,
+          "right": 352,
+          "bottom": 780
+        },
+        "scrollY": 0
+      }
+    },
+    {
+      "ok": true,
+      "message": "360px 视口下花格仍可点击",
+      "details": 53.59375
+    },
+    {
+      "ok": true,
+      "message": "Service Worker 已激活并写入缓存",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "核心页面与脚本已进入离线缓存",
+      "details": [
+        "/",
+        "/index.html",
+        "/src/styles.css",
+        "/src/app.js",
+        "/src/art.js",
+        "/src/audio.js",
+        "/src/engine.js",
+        "/src/game-data.js",
+        "/src/storage.js",
+        "/manifest.webmanifest",
+        "/assets/favicon.svg",
+        "/assets/icon-32.png",
+        "/assets/icon-192.png",
+        "/assets/icon-512.png",
+        "/assets/icon-maskable-512.png"
+      ]
+    },
+    {
+      "ok": true,
+      "message": "Web App Manifest 可读取且包含图标与独立窗口设置",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "Manifest 中的图标资源都可访问",
+      "details": [
+        {
+          "src": "assets/icon-192.png",
+          "ok": true,
+          "type": "image/png"
+        },
+        {
+          "src": "assets/icon-512.png",
+          "ok": true,
+          "type": "image/png"
+        },
+        {
+          "src": "assets/icon-maskable-512.png",
+          "ok": true,
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "ok": true,
+      "message": "普通刷新后页面由 Service Worker 接管",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "断网刷新后仍能从缓存打开封面",
+      "details": null
+    },
+    {
+      "ok": true,
+      "message": "没有未捕获的页面异常",
+      "details": []
+    },
+    {
+      "ok": true,
+      "message": "没有 console error 级别的错误",
+      "details": []
+    },
+    {
+      "ok": true,
+      "message": "没有 4xx/5xx 资源响应",
+      "details": []
+    },
+    {
+      "ok": true,
+      "message": "所有可见按钮都有可读名称",
+      "details": []
+    }
+  ],
+  "screenshots": [
+    "docs/screenshots/title-desktop.png",
+    "docs/screenshots/intro-spring.png",
+    "docs/screenshots/garden-spring-empty.png",
+    "docs/screenshots/garden-spring-solved.png",
+    "docs/screenshots/plant-detail.png",
+    "docs/screenshots/help.png",
+    "docs/screenshots/codex.png",
+    "docs/screenshots/journal.png",
+    "docs/screenshots/settlement-spring.png",
+    "docs/screenshots/intro-summer.png",
+    "docs/screenshots/garden-summer-solved.png",
+    "docs/screenshots/settlement-summer.png",
+    "docs/screenshots/settlement-autumn.png",
+    "docs/screenshots/settlement-final.png",
+    "docs/screenshots/ending.png",
+    "docs/screenshots/journal-complete.png",
+    "docs/screenshots/title-finished.png",
+    "docs/screenshots/ending-revisit.png",
+    "docs/screenshots/settlement-incomplete.png",
+    "docs/screenshots/title-mobile.png",
+    "docs/screenshots/garden-mobile.png",
+    "docs/screenshots/offline-title.png"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "badResponses": [],
+  "offlineCheck": {
+    "passed": true,
+    "title": "四季庭院 · 把日子，种成花"
+  },
+  "passed": true,
+  "serviceWorker": {
+    "active": true,
+    "controlling": true,
+    "caches": [
+      "siji-courtyard-v1.0.0"
+    ],
+    "cached": [
+      "/",
+      "/index.html",
+      "/src/styles.css",
+      "/src/app.js",
+      "/src/art.js",
+      "/src/audio.js",
+      "/src/engine.js",
+      "/src/game-data.js",
+      "/src/storage.js",
+      "/manifest.webmanifest",
+      "/assets/favicon.svg",
+      "/assets/icon-32.png",
+      "/assets/icon-192.png",
+      "/assets/icon-512.png",
+      "/assets/icon-maskable-512.png"
+    ]
+  },
+  "finishedAt": "2026-12-16T12:16:16.197Z"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "folded-moon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《折月》——一款治愈系等距视错觉解谜 PWA 游戏",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node tests/moon-engine.test.mjs",
+    "check:browser": "node scripts/browser-check.mjs",
+    "icons": "python scripts/make_icons.py"
+  }
+}

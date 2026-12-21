@@ -1,0 +1,50 @@
+{
+  "id": "./index.html",
+  "name": "四季庭院 · 把日子，种成花",
+  "short_name": "四季庭院",
+  "description": "一款治愈风植物搭配益智游戏：选种、看光、听泉，把植物种在彼此喜欢的地方，陪一座小院走过春夏秋冬。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4eddf",
+  "theme_color": "#f3ecdc",
+  "categories": ["games", "puzzle", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "继续照料小院",
+      "short_name": "继续照料",
+      "description": "回到上次离开的那一季",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

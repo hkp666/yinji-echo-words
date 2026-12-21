@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>音记 · 宣传图</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:900px; height:1200px; overflow:hidden; }
+  body {
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(167,224,196,.55), transparent 34%),
+      radial-gradient(circle at 12% 88%, rgba(255,224,166,.45), transparent 36%),
+      linear-gradient(160deg,#FBFDF9 0%,#F4F8F1 46%,#FDF9F1 100%);
+    color:#1F3A33;
+    position:relative;
+  }
+  .blob { position:absolute; border-radius:50%; filter:blur(2px); opacity:.6; }
+  .b1 { width:240px; height:240px; background:#DFF3E8; top:-70px; right:-60px; }
+  .b2 { width:170px; height:170px; background:#FBE9C8; bottom:120px; left:-60px; }
+  .b3 { width:90px; height:90px; background:#CFEAD9; top:430px; left:60px; opacity:.5; }
+  .wrap { position:relative; width:100%; height:100%; padding:56px 62px 48px; display:flex; flex-direction:column; }
+
+  /* brand */
+  .brand { display:flex; align-items:center; gap:14px; }
+  .logo {
+    width:58px; height:58px; border-radius:18px; flex:none;
+    background:linear-gradient(145deg,#2E7D63,#1F5D4A);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(31,93,74,.28);
+  }
+  .logo svg { width:34px; height:34px; }
+  .brand-name { font-size:34px; font-weight:800; letter-spacing:3px; color:#1B4A3A; }
+  .brand-en { font-size:15px; letter-spacing:4px; color:#6FA08A; font-weight:700; margin-top:2px; }
+
+  /* hero */
+  .hero { margin-top:46px; }
+  .kicker { font-size:18px; color:#3E8A6E; font-weight:700; letter-spacing:2px; }
+  .slogan { font-size:60px; line-height:1.28; font-weight:900; color:#173A2E; margin-top:12px; letter-spacing:1px; }
+  .slogan em { font-style:normal; color:#2E9A6E; }
+  .sub { font-size:22px; color:#5A7A6E; margin-top:18px; letter-spacing:1px; }
+
+  /* card illustration */
+  .stage { position:relative; margin-top:34px; height:322px; }
+  .card {
+    position:absolute; top:6px; left:24px; width:500px; height:250px;
+    background:#FFFFFF; border-radius:22px; padding:26px 30px;
+    box-shadow:0 18px 44px rgba(46,110,86,.16), 0 2px 0 rgba(255,255,255,.9) inset;
+    border:1px solid #EAF2EC;
+  }
+  .word { font-size:52px; font-weight:900; color:#173A2E; letter-spacing:1px; }
+  .phon { font-size:22px; color:#7A9A8C; margin-top:4px; }
+  .divider { height:1px; background:#E6EFE8; margin:18px 0 14px; }
+  .hook-label { font-size:15px; color:#9BB3A7; letter-spacing:2px; }
+  .hook { font-size:40px; font-weight:900; color:#E08A2E; margin-top:4px; }
+  .hook-note { font-size:16px; color:#6E8B7E; margin-top:6px; }
+
+  .sound {
+    position:absolute; top:70px; left:556px; width:120px; height:120px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .sound svg { width:120px; height:120px; }
+  .arrow {
+    position:absolute; top:150px; left:470px; width:80px; height:2px;
+    background:linear-gradient(90deg,#2E9A6E,#E08A2E);
+  }
+  .arrow::after { content:""; position:absolute; right:-1px; top:-5px; border-left:10px solid #E08A2E; border-top:6px solid transparent; border-bottom:6px solid transparent; }
+  .mini {
+    position:absolute; top:150px; right:6px; width:150px; height:110px;
+    background:#FFF7E9; border:1px solid #F5E3C4; border-radius:16px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:18px; color:#B4762A; font-weight:700; line-height:1.5; padding:10px;
+  }
+
+  /* features */
+  .features { display:flex; gap:14px; margin-top:6px; }
+  .pill {
+    flex:1; background:rgba(255,255,255,.78); border:1px solid #E4EFE7;
+    border-radius:16px; padding:18px 8px; text-align:center;
+    box-shadow:0 8px 20px rgba(46,110,86,.06);
+  }
+  .pill .ic { font-size:26px; }
+  .pill .t { font-size:18px; font-weight:800; color:#235843; margin-top:8px; }
+  .pill .d { font-size:14px; color:#7E9B8C; margin-top:4px; }
+
+  /* versions */
+  .versions { display:flex; gap:16px; margin-top:30px; }
+  .ver {
+    flex:1; height:74px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+    font-size:26px; font-weight:900; letter-spacing:3px; color:#fff;
+  }
+  .v1 { background:linear-gradient(145deg,#5FB98F,#2F8D68); }
+  .v2 { background:linear-gradient(145deg,#6FA9C9,#3E7FA3); }
+  .v3 { background:linear-gradient(145deg,#E6A85C,#CE8433); }
+
+  .foot { margin-top:auto; display:flex; align-items:center; justify-content:space-between; }
+  .foot .note { font-size:16px; color:#6E8B7E; letter-spacing:1px; }
+  .foot .tag { font-size:15px; color:#3E8A6E; font-weight:700; border:1px solid #BFE0CE; border-radius:20px; padding:8px 18px; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">音记</div>
+        <div class="brand-en">ECHO WORDS</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="kicker">谐音联想 · 背单词新顺序</div>
+      <div class="slogan">先让声音<br>替你<em>记住单词</em></div>
+      <div class="sub">先记声音 · 再记词义 · 把读音、画面和词义系在一起</div>
+    </div>
+
+    <div class="stage">
+      <div class="card">
+        <div class="word">ambition</div>
+        <div class="phon">/æmˈbɪʃn/</div>
+        <div class="divider"></div>
+        <div class="hook-label">谐音口诀</div>
+        <div class="hook">俺 必 胜</div>
+        <div class="hook-note">喊着"俺必胜"的人，有雄心，也有野心</div>
+      </div>
+      <div class="sound">
+        <svg viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="58" fill="#E7F5ED"/>
+          <path d="M38 66v-8a22 22 0 0 1 44 0v8" stroke="#2E7D63" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <rect x="32" y="62" width="12" height="24" rx="6" fill="#2E7D63"/>
+          <rect x="76" y="62" width="12" height="24" rx="6" fill="#2E7D63"/>
+          <path d="M88 70a16 16 0 0 1 0 20" stroke="#2E7D63" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="arrow"></div>
+      <div class="mini">n. 雄心；野心<br>抱负</div>
+    </div>
+
+    <div class="features">
+      <div class="pill"><div class="ic">🗣️</div><div class="t">谐音优先</div><div class="d">词根兜底 · 不硬凑</div></div>
+      <div class="pill"><div class="ic">🔁</div><div class="t">10 词一组</div><div class="d">四选一 · 错词回炉</div></div>
+      <div class="pill"><div class="ic">📈</div><div class="t">间隔复习</div><div class="d">1→2→4→7→15→30 天</div></div>
+    </div>
+
+    <div class="versions">
+      <div class="ver v1">四级词汇</div>
+      <div class="ver v2">六级词汇</div>
+      <div class="ver v3">考研词汇</div>
+    </div>
+
+    <div class="foot">
+      <div class="note">每日计划 · 拼写模式 · 本地发音 · 离线可用</div>
+      <div class="tag">记录只存本机 · 隐私安全</div>
+    </div>
+
+  </div>
+</body>
+</html>

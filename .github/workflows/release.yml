@@ -1,0 +1,59 @@
+name: 发布
+
+# 推送 v1.6.0 这样的 tag 时：校验版本号 → 跑测试 → 打包网页版 zip → 建 GitHub Release。
+# 安装包（APK）不在这里构建：签名材料不入库，请本地构建后手动上传到 Release。
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 检查 tag 与 package.json 版本是否一致
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "${GITHUB_REF_NAME}" ]; then
+            echo "tag ${GITHUB_REF_NAME} 与 package.json 里的 $version 不一致，请用 npm run release 发版。"
+            exit 1
+          fi
+          echo "版本一致：v$version"
+
+      - name: 校验各处版本号是否同步
+        run: node scripts/sync-version.mjs --check
+
+      - name: 单元测试
+        run: npm test
+
+      - name: 构建网页版
+        run: node scripts/build-web.mjs
+
+      - name: 打包网页版 zip
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          cd dist/web
+          zip -qr "$GITHUB_WORKSPACE/Yinji-${version}-web.zip" .
+
+      - name: 生成更新说明
+        run: node scripts/release-notes.mjs > release-notes.md
+
+      - name: 创建 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: 音记 ${{ github.ref_name }}
+          body_path: release-notes.md
+          files: Yinji-*-web.zip
+          draft: false
+          prerelease: false

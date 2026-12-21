@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10162f">
+  <meta name="description" content="《折月》是一款治愈系等距视错觉解谜游戏：转动月轮，让分开的回廊在画面里接上，提灯的小灯走过折起来的台阶，把月光送回天上。">
+  <meta name="color-scheme" content="dark light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>折月 · 把散落的月光折回天上</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="moon/style.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sky-orb"></div>
+    <div class="sky-halo"></div>
+    <div id="starLayer" class="stars"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="sky-vignette"></div>
+  </div>
+
+  <!-- ───────────────────────── 封面 ───────────────────────── -->
+  <main id="home" class="home" aria-labelledby="homeTitle">
+    <header class="home-header">
+      <div class="home-brand">
+        <span class="brand-crescent" aria-hidden="true"></span>
+        <span>折月</span>
+      </div>
+      <button id="homeSound" class="icon-btn" type="button" aria-label="关闭环境音" aria-pressed="true"></button>
+    </header>
+
+    <div class="home-body">
+      <div class="home-copy">
+        <p class="kicker">A QUIET PUZZLE OF FOLDED PATHS</p>
+        <h1 id="homeTitle" class="home-title">折月</h1>
+        <p class="home-roman">FOLDED MOON</p>
+        <p class="home-tagline">把散落的月光，折回天上。</p>
+        <p class="home-lede">
+          月亮在夜里碎成了许多片，落在云上的回廊里。<br>
+          提一盏灯，陪小灯走过折起来的台阶。
+        </p>
+        <div class="home-actions">
+          <button id="startBtn" class="btn-main" type="button">
+            <span id="startBtnLabel">开始旅程</span>
+            <span class="icon-slot" data-icon="arrowRight"></span>
+          </button>
+          <button id="chaptersBtn" class="btn-text" type="button" hidden>章节</button>
+        </div>
+        <p id="homeMeta" class="home-meta"></p>
+      </div>
+
+      <div class="home-art" id="homeArt" aria-hidden="true">
+        <canvas id="heroCanvas"></canvas>
+      </div>
+    </div>
+
+    <footer class="home-footer">
+      <span>点击石板行走</span><i></i><span>转动月轮</span><i></i><span>让回廊在画面里接上</span>
+    </footer>
+  </main>
+
+  <!-- ───────────────────────── 游戏 ───────────────────────── -->
+  <section id="game" class="game" hidden aria-label="折月的回廊">
+    <canvas id="stage" class="stage" aria-hidden="true"></canvas>
+    <div id="hitLayer" class="hit-layer" role="group" aria-label="可行走的石板与可转动的机关"></div>
+
+    <header class="hud">
+      <div class="hud-side">
+        <button id="backBtn" class="hud-icon" type="button" aria-label="回到封面">
+          <span class="icon-slot" data-icon="home"></span>
+        </button>
+      </div>
+      <div class="hud-title">
+        <span class="hud-label" id="hudLabel"></span>
+        <h2 id="hudChapter"></h2>
+      </div>
+      <div class="hud-tools">
+        <span class="shard-count" id="shardCount" aria-label="月光碎片">
+          <span class="shard-glyph" data-icon="shard"></span>
+          <span id="shardCountText">0 / 0</span>
+        </span>
+        <button id="soundBtn" class="hud-icon" type="button" aria-label="关闭环境音" aria-pressed="true"></button>
+        <button id="menuBtn" class="hud-icon" type="button" aria-label="章节与菜单">
+          <span class="icon-slot" data-icon="chapters"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hint-bar">
+      <p id="hintText"></p>
+    </div>
+
+    <div id="chapterIntro" class="chapter-intro" aria-hidden="true">
+      <span id="chapterIntroLabel"></span>
+      <strong id="chapterIntroTitle"></strong>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 结局 ───────────────────────── -->
+  <section id="ending" class="ending" hidden aria-labelledby="endingTitle">
+    <div class="ending-inner">
+      <p class="kicker">THE MOON IS WHOLE</p>
+      <h1 id="endingTitle">月亮，<br>回家了。</h1>
+      <p class="ending-poem">
+        你把每一片走散的月光，都折回了天上。<br>
+        回廊折叠起来，变成一条安静的路。
+      </p>
+      <div class="ending-moon" aria-hidden="true">
+        <span class="ending-moon-glow"></span>
+        <span class="ending-moon-body"></span>
+      </div>
+      <div id="endingSummary" class="ending-summary"></div>
+      <div class="ending-actions">
+        <button id="endingHomeBtn" class="btn-main" type="button">回到封面</button>
+        <button id="endingChaptersBtn" class="btn-text" type="button">翻开章节</button>
+      </div>
+      <p class="ending-foot">折月 · 慢慢走，路会自己折过来。</p>
+    </div>
+  </section>
+
+  <dialog id="chaptersDialog" class="dialog" aria-label="章节选择"></dialog>
+  <dialog id="chapterDoneDialog" class="dialog" aria-label="章节完成"></dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">《折月》需要启用 JavaScript 才能转动月轮。请在浏览器设置中允许 JavaScript 后重新打开。</div>
+  </noscript>
+
+  <script type="module" src="./moon/app.js"></script>
+</body>
+</html>

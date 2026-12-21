@@ -1,0 +1,51 @@
+name: 部署网页版
+
+# main 分支每次推送（含发版时的提交）都重新发布一次 GitHub Pages。
+# 已安装的网页版客户端会拿 Pages 上的 version.json 跟自己比，发现新版就自己更新。
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 校验版本号是否同步
+        run: node scripts/sync-version.mjs --check
+
+      - name: 构建网页版
+        run: node scripts/build-web.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

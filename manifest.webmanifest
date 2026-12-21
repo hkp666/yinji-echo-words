@@ -1,0 +1,56 @@
+{
+  "id": "./",
+  "name": "音记 · 先让声音替你记住单词",
+  "short_name": "音记",
+  "description": "一款谐音联想背单词 PWA：每个词都配一句中文谐音口诀，先记声音再记词义；每 10 个新词一组，学完用四选一巩固，再按间隔复习。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4efe4",
+  "theme_color": "#f4efe4",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "开始学习新词",
+      "short_name": "学习新词",
+      "description": "打开音记首页，开始学习新词或复习到期单词",
+      "url": "./index.html#home",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "four-seasons-courtyard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《四季庭院》——一款治愈风植物搭配益智 PWA 小游戏",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node tests/engine.test.mjs",
+    "check:browser": "node scripts/browser-check.mjs",
+    "icons": "python scripts/make_icons.py"
+  }
+}

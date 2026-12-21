@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe4">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="音记是一款考研背单词 PWA：5491 个考研大纲词按真题高频排序，每个词配一条记忆线索——能谐音就用中文口诀，拗口就拆词根；每 10 个新词一组，学完用四选一巩固，再按间隔复习，还可以按需要开启拼写。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="音记">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>音记 · 考研 5491 词，先让声音替你记住</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./yinji/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#appMain">跳到主要内容</a>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-ring ambient-ring-a"></span>
+    <span class="ambient-ring ambient-ring-b"></span>
+    <span class="ambient-ring ambient-ring-c"></span>
+    <span class="ambient-dot ambient-dot-a"></span>
+    <span class="ambient-dot ambient-dot-b"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" type="button" data-nav="home" aria-label="音记 · 回到首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" focusable="false">
+            <rect x="1" y="1" width="42" height="42" rx="13" fill="currentColor" opacity=".08"></rect>
+            <circle cx="13.5" cy="22" r="4.4" fill="currentColor"></circle>
+            <path d="M21 14.7a10.2 10.2 0 0 1 0 14.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+            <path d="M27.4 9.7a17.1 17.1 0 0 1 0 24.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".48"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">音记</span>
+          <span class="brand-sub">ECHO WORDS</span>
+        </span>
+      </button>
+
+      <nav class="top-nav" aria-label="主导航">
+        <button class="nav-link is-active" type="button" data-nav="home">首页</button>
+        <button class="nav-link" type="button" data-nav="vocabulary">词汇</button>
+        <button class="nav-link" type="button" data-nav="settings">设置</button>
+      </nav>
+
+      <div class="top-side">
+        <span class="streak-chip" id="topStreak" aria-label="连续学习天数">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12.2 21c3.7 0 6.3-2.5 6.3-6.2 0-2.8-1.6-4.8-3.3-6.3-.3 1.5-1 2.5-1.9 3.2.1-2.9-1.3-5.6-4-7.7.1 2.7-1.2 4.6-2.7 6.4-1 1.2-1.6 2.8-1.6 4.3C5 18.3 8.1 21 12.2 21Z" fill="currentColor"></path>
+          </svg>
+          <span>连续 0 天</span>
+        </span>
+      </div>
+    </header>
+
+    <main id="appMain" class="views">
+      <!-- 首页 -->
+      <section class="view" id="view-home" data-view="home" aria-labelledby="todayTitle">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>联想记词 · ECHO WORDS</p>
+            <h1 class="hero-title" id="todayTitle">先让声音<br><em>替你记住</em>单词。</h1>
+            <p class="hero-lede">
+              考研大纲 5491 词，按真题高频排好了顺序。能谐音的就编一句中文口诀，
+              拗口的不硬凑，改拆词根——第一次见面，就把线索、画面和词义系在一起。
+            </p>
+
+            <div class="action-cards" aria-label="今日学习">
+              <article class="action-card action-card--new">
+                <div class="action-head">
+                  <div class="action-title-wrap">
+                    <span class="action-kicker">学习新词</span>
+                    <span class="action-date" id="newDate"></span>
+                  </div>
+                  <span class="status-pill status-new" id="newState">待开始</span>
+                </div>
+                <div class="action-main">
+                  <div class="action-numbers">
+                    <div class="action-count">
+                      <strong id="newRemaining">10</strong>
+                      <span>个新词待学</span>
+                    </div>
+                    <div class="action-count action-count--pending" id="newPendingWrap" hidden>
+                      <strong id="newPending">0</strong>
+                      <span>个待再记一次</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary action-btn" id="newBtn" type="button">
+                    <span id="newLabel">开始学新词</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="plan-progress">
+                  <div class="progress-meta">
+                    <span id="newProgressText">今日新词 0 / 10</span>
+                    <span class="progress-rule" aria-hidden="true"></span>
+                  </div>
+                  <div class="progress-track" role="presentation"><span id="newProgressBar"></span></div>
+                </div>
+                <p class="plan-foot" id="newFoot">每天 10 个新词，每 10 个一组；学完一组，马上四选一。</p>
+              </article>
+
+              <article class="action-card action-card--review">
+                <div class="action-head">
+                  <div class="action-title-wrap">
+                    <span class="action-kicker">复习</span>
+                    <span class="action-date" id="reviewMeta">今天已复习 0 个</span>
+                  </div>
+                  <span class="status-pill status-new" id="reviewState">今日无复习</span>
+                </div>
+                <div class="action-main">
+                  <div class="action-numbers">
+                    <div class="action-count">
+                      <strong id="reviewDue">0</strong>
+                      <span>个词到期</span>
+                    </div>
+                  </div>
+                  <button class="btn btn-ghost action-btn" id="reviewBtn" type="button">
+                    <span id="reviewLabel">今日无复习</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                  </button>
+                </div>
+                <p class="plan-foot" id="reviewFoot">没有到期的复习。昨天学过的词会在到期时出现在这里。</p>
+              </article>
+            </div>
+          </div>
+
+          <aside class="demo-card" aria-label="谐音记忆示例：ambition，俺必胜，雄心、野心、抱负">
+            <div class="demo-head">
+              <span class="demo-tag">示例卡 · 01</span>
+              <span class="chip chip-sound">谐音记忆</span>
+            </div>
+            <div class="demo-word-row">
+              <h2 class="demo-word">ambition</h2>
+              <button class="speak-button speak-button--demo" type="button" data-speak="ambition" aria-label="朗读 ambition" title="听读音">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 9.5v5h3.8l4.7 3.7V5.8L7.8 9.5H4Z" fill="currentColor"></path>
+                  <path d="M15.6 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="demo-phonetic">/æmˈbɪʃn/</p>
+            <div class="demo-divider" aria-hidden="true"></div>
+            <p class="demo-method-label"><span>先记声音</span><span class="line"></span></p>
+            <p class="demo-hook">俺必胜</p>
+            <p class="demo-story">“我必胜！”——有这种心气的人，有雄心，也有野心。</p>
+            <div class="demo-definition">
+              <span class="pos">n.</span>
+              <span>雄心；野心；抱负</span>
+            </div>
+            <p class="demo-footnote">先记法，再记义。</p>
+          </aside>
+        </div>
+
+        <div class="stats-grid" aria-label="学习统计">
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-streak" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12.2 21c3.7 0 6.3-2.5 6.3-6.2 0-2.8-1.6-4.8-3.3-6.3-.3 1.5-1 2.5-1.9 3.2.1-2.9-1.3-5.6-4-7.7.1 2.7-1.2 4.6-2.7 6.4-1 1.2-1.6 2.8-1.6 4.3C5 18.3 8.1 21 12.2 21Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <div class="stat-copy">
+              <p class="stat-value"><strong id="statStreak">0</strong><span class="stat-unit">天</span></p>
+              <p class="stat-label">连续学习</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-learned" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M4 5.5c2.8-.8 5.4-.3 8 1.4v12c-2.6-1.7-5.2-2.2-8-1.4v-12ZM20 5.5c-2.8-.8-5.4-.3-8 1.4v12c2.6-1.7 5.2-2.2 8-1.4v-12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div class="stat-copy">
+              <p class="stat-value"><strong id="statLearned">0</strong><span class="stat-unit" id="statLearnedTotal">/ 5491</span></p>
+              <p class="stat-label">已学单词</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-mastered" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="m12 3 2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              </svg>
+            </span>
+            <div class="stat-copy">
+              <p class="stat-value"><strong id="statMastered">0</strong><span class="stat-unit">个</span></p>
+              <p class="stat-label">长期记住</p>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-today" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+                <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <div class="stat-copy">
+              <p class="stat-value"><strong id="statTodayNew">0</strong><span class="stat-unit" id="statTodayGoal">/ 10</span></p>
+              <p class="stat-label">今日新词</p>
+            </div>
+          </article>
+        </div>
+
+        <section class="method-band" aria-labelledby="methodBandTitle">
+          <div class="band-head">
+            <div>
+              <p class="eyebrow">HOW IT WORKS</p>
+              <h2 id="methodBandTitle">一条好记的路线</h2>
+            </div>
+            <button class="text-link" type="button" data-nav="settings">
+              记忆方法
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="method-row">
+            <article class="method-step">
+              <span class="method-number">01</span>
+              <h3>先看线索</h3>
+              <p>能谐音就谐音：<b>ambition</b> → “俺必胜”。念着别扭的不硬凑，改拆词根。</p>
+            </article>
+            <article class="method-step">
+              <span class="method-number">02</span>
+              <h3>线索连词义</h3>
+              <p>口诀或词根都要落回考研常考的那个词义：<b>ambulance</b> → “俺不能死” → 救护车。</p>
+            </article>
+            <article class="method-step">
+              <span class="method-number">03</span>
+              <h3>间隔重逢</h3>
+              <p>每学完 10 个新词，先用四选一趁热复习；之后按间隔再见面。</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <!-- 词汇 -->
+      <section class="view" id="view-vocabulary" data-view="vocabulary" aria-labelledby="libraryTitle" hidden>
+        <div class="view-head">
+          <p class="eyebrow">WORD LIBRARY</p>
+          <div class="view-title-row">
+            <h1 id="libraryTitle">词汇</h1>
+            <span class="view-count" id="libraryCount">5491 个词</span>
+          </div>
+          <p class="view-lede">按考研真题高频排序：核心词在最前面。每个词有谐音口诀或词根拆解，点开词卡可以听读音、看线索和例句。</p>
+        </div>
+
+        <div class="library-toolbar">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+              <path d="m15.5 15.5 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="搜单词、口诀或词义…" autocomplete="off" spellcheck="false" aria-label="搜索词库">
+            <button class="search-clear" id="clearSearch" type="button" aria-label="清空搜索" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </button>
+          </label>
+
+          <div class="filter-row">
+            <div class="chip-group" id="statusFilter" role="group" aria-label="按学习状态筛选">
+              <button type="button" data-filter-status="all" class="is-active">全部状态</button>
+              <button type="button" data-filter-status="new">新词</button>
+              <button type="button" data-filter-status="learning">学习中</button>
+              <button type="button" data-filter-status="mastered">已掌握</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="chip-group" id="tierFilter" role="group" aria-label="按考研层级筛选">
+              <button type="button" data-filter-tier="all" class="is-active">全部层级</button>
+              <button type="button" data-filter-tier="core">核心</button>
+              <button type="button" data-filter-tier="frequent">常用</button>
+              <button type="button" data-filter-tier="academic">学术</button>
+              <button type="button" data-filter-tier="general">大纲</button>
+              <button type="button" data-filter-tier="basic">基础</button>
+            </div>
+            <div class="chip-group" id="methodFilter" role="group" aria-label="按记忆方法筛选">
+              <button type="button" data-filter-method="all" class="is-active">全部方法</button>
+              <button type="button" data-filter-method="sound">谐音</button>
+              <button type="button" data-filter-method="root">词根</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="library-summary" id="librarySummary" aria-live="polite"></p>
+        <div class="word-grid" id="wordGrid"></div>
+        <div class="library-more" id="libraryMoreWrap" hidden>
+          <button class="btn btn-ghost" id="libraryMore" type="button">加载更多</button>
+          <p class="library-more-note" id="libraryMoreNote"></p>
+        </div>
+      </section>
+
+      <!-- 设置 -->
+      <section class="view" id="view-settings" data-view="settings" aria-labelledby="settingsTitle" hidden>
+        <div class="view-head">
+          <p class="eyebrow">SETTINGS</p>
+          <h1 id="settingsTitle">设置</h1>
+          <p class="view-lede">安排每天的新词数量，决定学完之后要不要再拼一遍。所有设置都会立即生效。</p>
+        </div>
+
+        <section class="settings-panel" aria-labelledby="goalPanelTitle">
+          <div class="settings-copy">
+            <p class="eyebrow">DAILY PLAN</p>
+            <h2 id="goalPanelTitle">词汇计划</h2>
+            <p id="goalHint">每天先学 10 个新词；每学完 10 个，马上来一轮四选一巩固。</p>
+          </div>
+          <div class="settings-goal">
+            <div class="goal-options" role="group" aria-label="每日新词数量">
+              <button type="button" data-goal="10">10</button>
+              <button type="button" data-goal="20">20</button>
+              <button type="button" data-goal="30">30</button>
+              <button type="button" data-goal="40">40</button>
+              <button type="button" data-goal="50">50</button>
+              <button type="button" data-goal="60">60</button>
+              <button type="button" data-goal="70">70</button>
+              <button type="button" data-goal="80">80</button>
+              <button type="button" data-goal="90">90</button>
+              <button type="button" data-goal="100">100</button>
+              <button type="button" data-goal="110">110</button>
+              <button type="button" data-goal="120">120</button>
+              <button type="button" data-goal="130">130</button>
+              <button type="button" data-goal="140">140</button>
+              <button type="button" data-goal="150">150</button>
+              <button type="button" data-goal="160">160</button>
+              <button type="button" data-goal="170">170</button>
+              <button type="button" data-goal="180">180</button>
+              <button type="button" data-goal="190">190</button>
+              <button type="button" data-goal="200">200</button>
+            </div>
+            <span class="goal-unit">个新词 / 天</span>
+            <p class="goal-bank-note" id="goalBankNote">当前词库 5491 个词，学完为止。</p>
+          </div>
+        </section>
+
+        <section class="settings-panel" aria-labelledby="spellingPanelTitle">
+          <div class="settings-copy">
+            <p class="eyebrow">SPELLING</p>
+            <h2 id="spellingPanelTitle">拼写设置</h2>
+            <p>开启后，当天的新词计划全部学完时，会加入今天学过的新词拼写：给出词性和词义，把单词的字母拼出来。</p>
+          </div>
+          <div class="settings-toggle-wrap">
+            <label class="switch-row" for="spellingToggle">
+              <span class="switch-copy">
+                <strong id="spellingStateLabel">未开启</strong>
+                <small>新词学完后加入当日拼写</small>
+              </span>
+              <span class="switch">
+                <input id="spellingToggle" type="checkbox" role="switch">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-panel settings-panel--storage" aria-labelledby="storageTitle">
+          <div class="settings-storage">
+            <div>
+              <h3 id="storageTitle">学习记录保存在本机</h3>
+              <p>这些记录只存在当前浏览器里，不会上传到服务器。换设备或清除站点数据后不会自动同步。</p>
+            </div>
+            <button class="btn btn-danger-quiet" id="resetBtn" type="button">清空学习记录</button>
+          </div>
+        </section>
+
+        <section class="settings-panel settings-panel--update" aria-labelledby="updatePanelTitle">
+          <div class="settings-copy">
+            <p class="eyebrow">VERSION</p>
+            <h2 id="updatePanelTitle">版本与更新</h2>
+            <p class="update-status" id="updateStatus">正在读取版本信息…</p>
+            <p class="update-meta" id="updateMeta">当前版本</p>
+            <ul class="update-notes" id="updateNotes" hidden></ul>
+          </div>
+          <div class="settings-update">
+            <label class="switch-row" for="autoUpdateToggle">
+              <span class="switch-copy">
+                <strong id="autoUpdateLabel">自动检查更新</strong>
+                <small>打开应用、切回前台时各查一次</small>
+              </span>
+              <span class="switch">
+                <input id="autoUpdateToggle" type="checkbox" role="switch">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </span>
+            </label>
+            <div class="update-actions">
+              <button class="btn btn-ghost" id="checkUpdateBtn" type="button">检查更新</button>
+              <button class="btn btn-primary" id="applyUpdateBtn" type="button" hidden>立即更新</button>
+              <button class="btn btn-ghost" id="skipUpdateBtn" type="button" hidden>跳过此版本</button>
+            </div>
+            <p class="update-footnote" id="updateFootnote">网页版会自动换到新版；Android 版会打开安装包下载页，下载后覆盖安装。</p>
+          </div>
+        </section>
+
+        <section class="method-section" aria-labelledby="methodTitle">
+          <div class="band-head">
+            <div>
+              <p class="eyebrow">THE METHOD</p>
+              <h2 id="methodTitle">先记声音，<br>再交给时间。</h2>
+            </div>
+          </div>
+          <p class="method-lede">联想负责第一次见面，间隔复习负责后面的每一次重逢。谐音优先，谐音拗口就拆词根；不管哪条线，标准发音都要回到音标与朗读。</p>
+
+          <div class="method-flow">
+            <article class="flow-card">
+              <div class="flow-top">
+                <span class="flow-number">01</span>
+                <span class="chip chip-sound">谐音优先</span>
+              </div>
+              <h2>给读音配一句中文口诀</h2>
+              <p>碰到读音能勾住中文的词，就给它配一句能连到词义的短句，而不是只记住一个音。这是词库里大多数词的第一选择。</p>
+              <div class="example-line">
+                <b>ambition</b>
+                <span class="example-arrow" aria-hidden="true">→</span>
+                <span class="example-hook">俺必胜</span>
+              </div>
+              <p class="example-note">“我必胜” → 有雄心，也有野心。口诀先入耳，词义再落地。</p>
+            </article>
+
+            <article class="flow-card">
+              <div class="flow-top">
+                <span class="flow-number">02</span>
+                <span class="chip chip-root">词根兜底</span>
+              </div>
+              <h2>谐音拗口，就把词拆开看</h2>
+              <p>硬凑的谐音比不记还乱。这时改用词根：把前缀、词根、后缀逐段讲清，词义就是从这几段拼出来的。</p>
+              <div class="example-line">
+                <b>contribute</b>
+                <span class="example-arrow" aria-hidden="true">→</span>
+                <span class="example-hook">con + tribute</span>
+              </div>
+              <p class="example-note">con（共同）+ tribute（给）→ 一起给出 → 贡献、促成。拆得开，就忘得慢。</p>
+            </article>
+
+            <article class="flow-card">
+              <div class="flow-top">
+                <span class="flow-number">03</span>
+                <span class="chip chip-time">间隔重逢</span>
+              </div>
+              <h2>忘了就快见，会了就久见</h2>
+              <p>每学完 10 个新词，马上用四选一巩固。之后到期复习也是四选一：答对就拉长间隔，答错 10 分钟后再见。</p>
+              <div class="interval-demo" aria-label="复习间隔从 1 天逐步增长到 30 天">
+                <span>1 天</span>
+                <span>2 天</span>
+                <span>4 天</span>
+                <span>7 天</span>
+                <span>15 天</span>
+                <span>30 天</span>
+              </div>
+              <p class="example-note">首页把「学习新词」和「复习」分开：到期的词先复习，每天的新词按 10 个一组学。</p>
+            </article>
+          </div>
+
+          <div class="rule-callout">
+            <div class="rule-mark" aria-hidden="true">“</div>
+            <div>
+              <h2>什么时候用谐音，什么时候拆词根？</h2>
+              <p>先试谐音：念着顺、能一句话连到词义的，就用口诀。念着别扭、或者词根拆解比口诀更清楚的，就拆词根。两条线都只为帮你想起这个词，标准发音仍要回到音标与朗读。</p>
+            </div>
+            <span class="rule-tag">一条原则</span>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>音记 · ECHO WORDS</span>
+      <span>谐音是记忆的拐杖，标准发音仍要回到音标与朗读。</span>
+    </footer>
+  </div>
+
+  <nav class="tabbar" aria-label="底部导航">
+    <button type="button" data-nav="home" class="is-active">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 10.6 12 4l8 6.6V20h-5.4v-5.6H9.4V20H4v-9.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+      </svg>
+      <span>首页</span>
+    </button>
+    <button type="button" data-nav="vocabulary">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 5.5c2.8-.8 5.4-.3 8 1.4v12c-2.6-1.7-5.2-2.2-8-1.4v-12ZM20 5.5c-2.8-.8-5.4-.3-8 1.4v12c2.6-1.7 5.2-2.2 8-1.4v-12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+      </svg>
+      <span>词汇</span>
+    </button>
+    <button type="button" data-nav="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+        <path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </svg>
+      <span>设置</span>
+    </button>
+  </nav>
+
+  <!-- 学习会话 -->
+  <dialog class="study-dialog" id="studyDialog" aria-labelledby="studyTitle">
+    <div class="study-shell">
+      <header class="study-head">
+        <div class="study-heading">
+          <p class="eyebrow" id="studyKicker">今日学习</p>
+          <h2 id="studyTitle">先看线索，再看词义</h2>
+        </div>
+        <button class="icon-button" id="studyClose" type="button" aria-label="结束本次学习">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </header>
+      <div class="study-progress">
+        <div class="study-progress-track" role="presentation"><span id="studyProgressFill"></span></div>
+        <span id="studyProgressText">还剩 0 项</span>
+      </div>
+      <div class="study-body" id="studyBody" tabindex="-1"></div>
+      <div class="study-actions" id="studyActions"></div>
+      <p class="study-footnote">谐音口诀与词根拆解都只是记忆线索，标准发音请以音标和朗读为准。</p>
+    </div>
+  </dialog>
+
+  <!-- 词卡详情 -->
+  <dialog class="word-dialog" id="wordDialog" aria-labelledby="wordDialogTitle">
+    <div class="word-dialog-shell">
+      <div class="word-dialog-bar">
+        <span class="word-dialog-kicker">词卡 · WORD CARD</span>
+        <button class="icon-button" id="wordDialogClose" type="button" aria-label="关闭词卡">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="wordDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- 清空确认 -->
+  <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="confirm-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
+        <path d="M5 7h14M9 7V4.5h6V7M7.5 7l.8 12h7.4l.8-12M10.2 10.5v5.5M13.8 10.5v5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+    <h2 id="confirmTitle">清空学习记录？</h2>
+    <p>所有已学进度、复习安排、拼写记录和连续天数都会被清除。这个操作不能撤销。</p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmCancel" type="button">再想想</button>
+      <button class="btn btn-danger" id="confirmOk" type="button">清空记录</button>
+    </div>
+  </dialog>
+
+  <!-- 发现新版本时的提示条 -->
+  <div class="update-bar" id="updateBar" role="status" aria-live="polite" hidden>
+    <div class="update-bar-copy">
+      <strong id="updateBarTitle">发现新版本</strong>
+      <span id="updateBarText"></span>
+    </div>
+    <div class="update-bar-actions">
+      <button class="btn btn-primary" id="updateBarApply" type="button">立即更新</button>
+      <button class="btn btn-ghost" id="updateBarLater" type="button">稍后</button>
+      <button class="update-bar-close" id="updateBarClose" type="button" aria-label="关闭更新提示">×</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">「音记」需要启用 JavaScript 才能安排复习和保存学习记录。请在浏览器设置中允许 JavaScript 后重新打开。</div>
+  </noscript>
+
+  <script type="module" src="./yinji/app.js"></script>
+</body>
+</html>

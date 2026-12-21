@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.pnpm-store/
+.DS_Store
+Thumbs.db
+*.log
+
+# 本机 Android 构建工具链与签名材料，不提交
+.tools/
+.android-sdk/
+.android-user/
+.android-avd/
+.gradle-home/
+.tmp/
+android/local.properties
+android/keystore/
+android/keystore.properties
+
+# Capacitor 打包时复制进 Android 的网页副本，由 npm run build:web 生成
+android/app/src/main/assets/public/
+
+# 发布产物体积大（APK 约 131 MB，超过 GitHub 单文件 100 MB 上限），交给 GitHub Release 存放
+release/*.apk
+release/*.zip

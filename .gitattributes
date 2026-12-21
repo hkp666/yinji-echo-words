@@ -1,0 +1,19 @@
+# 统一用 LF 存进仓库，避免 Windows 上反复出现换行符警告与无意义 diff。
+* text=auto eol=lf
+
+# 二进制文件不要做换行转换
+*.wav binary
+*.mp3 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.apk binary
+*.aab binary
+*.zip binary
+*.keystore binary
+*.jks binary
+
+# 生成物：GitHub 语言统计里不算源码
+yinji/words.js linguist-generated=true
+assets/audio/* linguist-generated=true

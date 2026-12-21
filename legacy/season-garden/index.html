@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3ecdc">
+  <meta name="description" content="《四季庭院》是一款治愈风植物搭配益智游戏：选种、看光、听泉，把植物种在彼此喜欢的地方，陪一座小院走过春夏秋冬。">
+  <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>四季庭院 · 把日子，种成花</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#garden">跳到庭院</a>
+
+  <div class="ambient-backdrop" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+  </div>
+
+  <!-- ───────────────────────── 封面 ───────────────────────── -->
+  <section id="titleScreen" class="title-screen" aria-labelledby="coverTitle">
+    <div class="title-inner">
+      <div class="title-copy">
+        <p class="title-kicker"><span></span> A COZY GARDEN PUZZLE <span></span></p>
+        <h1 id="coverTitle" class="title-name">四季庭院</h1>
+        <p class="title-tagline">把日子，种成花。</p>
+        <p class="title-desc">
+          一座睡着的小院，四封花灵的来信。<br>
+          选种、看光、听泉，把植物种在彼此喜欢的地方。
+        </p>
+        <div class="title-actions">
+          <button id="titlePrimary" class="btn btn-primary btn-lg" type="button">
+            <span id="titlePrimaryText">推开小院的门</span>
+            <span class="icon-slot" data-icon="arrow"></span>
+          </button>
+          <div class="title-links">
+            <button id="titleHelp" class="text-btn" type="button">怎么玩</button>
+            <button id="titleNew" class="text-btn" type="button" hidden>重新开始</button>
+            <button id="installBtn" class="text-btn" type="button" hidden>
+              <span class="icon-slot" data-icon="install"></span> 安装到手机
+            </button>
+          </div>
+        </div>
+        <ul class="title-badges" aria-label="游戏特点">
+          <li>没有倒计时</li>
+          <li>自动存档</li>
+          <li>离线可玩</li>
+        </ul>
+      </div>
+      <div class="title-art-wrap">
+        <div id="titleArt" class="title-art"></div>
+        <p class="title-art-caption">“别急，我们一季一季来。”</p>
+      </div>
+    </div>
+    <div id="titlePetals" class="title-petals" aria-hidden="true"></div>
+    <footer class="title-foot">
+      <span>四季庭院</span>
+      <span class="title-foot-dot">·</span>
+      <span>慢慢来，也是一种生长</span>
+    </footer>
+  </section>
+
+  <!-- ───────────────────────── 游戏主体 ───────────────────────── -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <button class="brand" id="brandButton" type="button" data-action="go-home" aria-label="回到封面">
+        <span class="brand-mark" id="brandMark"></span>
+        <span class="brand-copy">
+          <b>四季庭院</b>
+          <small id="topSeasonName">春 · 细雨</small>
+        </span>
+      </button>
+      <nav class="top-actions" aria-label="庭院菜单">
+        <span class="progress-chip" id="topProgress">春 · 1 / 4</span>
+        <button class="top-btn" type="button" data-action="open-help" title="怎么玩">
+          <span class="top-icon" data-icon="help"></span>
+          <span class="top-label">玩法</span>
+        </button>
+        <button class="top-btn" type="button" data-action="open-codex" title="植物图鉴">
+          <span class="top-icon" data-icon="book"></span>
+          <span class="top-label">图鉴</span>
+          <small class="top-badge" id="codexCount">4 / 8</small>
+        </button>
+        <button class="top-btn" type="button" data-action="open-journal" title="四季日记">
+          <span class="top-icon" data-icon="mail"></span>
+          <span class="top-label">日记</span>
+        </button>
+        <button class="top-btn" id="soundButton" type="button" data-action="toggle-sound" title="环境音" aria-pressed="true">
+          <span class="top-icon" id="soundIcon"></span>
+          <span class="top-label" id="soundLabel">环境音</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="game-grid">
+      <section class="garden-column" aria-labelledby="seasonTitle">
+        <section class="season-banner">
+          <div class="season-seal" id="seasonSeal" aria-hidden="true">春</div>
+          <div class="season-heading">
+            <p class="eyebrow" id="seasonEyebrow">第一季 · 把土叫醒</p>
+            <h1 id="seasonTitle">春 · 细雨</h1>
+            <p class="season-quote" id="seasonQuote"></p>
+          </div>
+          <div class="weather-tile" id="weatherTile">
+            <span class="weather-icon" id="weatherIcon"></span>
+            <div class="weather-copy">
+              <span class="weather-label">本季天气</span>
+              <strong id="weatherName"></strong>
+              <p id="weatherDesc"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="paper-card garden-card" aria-label="庭院">
+          <div class="garden-head">
+            <div class="harmony-box">
+              <div class="harmony-title">
+                <span class="eyebrow">庭院生机</span>
+                <span class="harmony-meta" id="harmonyMeta"></span>
+              </div>
+              <div class="harmony-number-row">
+                <strong id="harmonyValue">0</strong>
+                <span class="harmony-max" id="harmonyMax">/ 28</span>
+              </div>
+              <div class="harmony-meter" id="harmonyMeter" role="progressbar" aria-label="庭院生机" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0">
+                <span class="harmony-fill" id="harmonyFill"></span>
+                <i class="harmony-mark" id="harmonyMark2" aria-hidden="true"></i>
+                <i class="harmony-mark" id="harmonyMark3" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="garden-legend" aria-label="图例">
+              <span><span class="icon-slot" data-icon="sun"></span> 光照</span>
+              <span><span class="icon-slot" data-icon="drop"></span> 水分</span>
+              <span><span class="icon-slot heart-slot" data-icon="heart"></span> 相伴</span>
+            </div>
+          </div>
+
+          <div class="garden-stage">
+            <div class="sun-guide" aria-hidden="true">
+              <span style="--row: 0">向阳</span>
+              <span style="--row: 1">向阳</span>
+              <span style="--row: 2">柔和</span>
+              <span style="--row: 3">荫凉</span>
+              <span style="--row: 4">荫凉</span>
+            </div>
+            <div id="garden" class="garden" role="group" aria-label="庭院种植区"></div>
+          </div>
+
+          <div class="garden-foot">
+            <p class="tip" id="gardenTip"></p>
+            <button class="text-btn tip-link" type="button" data-action="open-help">看规则</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side-column" aria-label="种子与来信">
+        <section class="paper-card seeds-card" aria-labelledby="seedsTitle">
+          <header class="card-head">
+            <div>
+              <p class="eyebrow">从一粒种子开始</p>
+              <h2 id="seedsTitle">种子篮</h2>
+            </div>
+            <span class="count-pill" id="seedCount">7 粒</span>
+          </header>
+          <p class="card-sub" id="seedSub">选一粒种子，再点一块土地。土地会先告诉你，它会长得怎么样。</p>
+          <div id="seedList" class="seed-grid"></div>
+          <div class="selection-hint" id="selectionHint" aria-live="polite"></div>
+        </section>
+
+        <section class="paper-card orders-card" aria-labelledby="ordersTitle">
+          <header class="card-head">
+            <div>
+              <p class="eyebrow">这一季的约定</p>
+              <h2 id="ordersTitle">花灵来信</h2>
+            </div>
+            <span class="count-pill" id="orderCount">0 / 2</span>
+          </header>
+          <div id="orders" class="orders-list"></div>
+        </section>
+
+        <div class="season-actions">
+          <button class="btn btn-ghost btn-small" type="button" data-action="reset-season">
+            <span class="icon-slot" data-icon="reset"></span>
+            重新播种
+          </button>
+          <button class="btn btn-primary btn-settle" type="button" data-action="settle">
+            收下这一季
+            <span class="icon-slot" data-icon="harvest"></span>
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <section id="seedDock" class="seed-dock" aria-label="快捷种子篮">
+      <div class="seed-dock-head">
+        <span class="eyebrow">种子篮</span>
+        <span class="seed-dock-hint" id="seedDockHint" aria-live="polite">选一粒种子，再点土地</span>
+        <button class="seed-dock-settle" id="seedDockSettle" type="button" data-action="settle" hidden>收下这一季</button>
+      </div>
+      <div id="seedDockList" class="seed-dock-list"></div>
+    </section>
+
+    <footer class="app-footer">
+      <span>四季庭院</span>
+      <span class="foot-dot">·</span>
+      <span>慢慢来，也是一种生长</span>
+    </footer>
+  </div>
+
+  <!-- ───────────────────────── 结局 ───────────────────────── -->
+  <section id="endingScreen" class="ending-screen" hidden aria-labelledby="endingTitle">
+    <div class="ending-inner">
+      <div class="ending-heading">
+        <p class="eyebrow">第四季之后</p>
+        <h1 id="endingTitle">四季，圆满了</h1>
+        <p class="ending-sub" id="endingSub">雪落在屋檐上，小院安安静静地醒了。</p>
+      </div>
+      <div id="endingArt" class="ending-art"></div>
+      <div id="endingStars" class="ending-stars"></div>
+      <article class="ending-letter" id="endingLetter" aria-label="外婆的信"></article>
+      <div class="ending-actions">
+        <button class="btn btn-primary" type="button" data-action="open-journal-from-ending">
+          <span class="icon-slot" data-icon="book"></span>
+          翻开四季日记
+        </button>
+        <button class="btn btn-ghost" type="button" data-action="new-game-from-ending">再种一遍四季</button>
+        <button class="text-btn" type="button" data-action="ending-to-cover">回到封面</button>
+      </div>
+      <p class="ending-footnote">四季还会再转一圈。慢慢来，也是一种生长。</p>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── 对话框 ───────────────────────── -->
+  <dialog id="introDialog" class="modal-dialog" aria-label="季节开场"></dialog>
+  <dialog id="helpDialog" class="modal-dialog" aria-label="玩法说明"></dialog>
+  <dialog id="codexDialog" class="modal-dialog modal-wide" aria-label="植物图鉴"></dialog>
+  <dialog id="journalDialog" class="modal-dialog modal-wide" aria-label="四季日记"></dialog>
+  <dialog id="plantDialog" class="modal-dialog modal-plant" aria-label="植物详情"></dialog>
+  <dialog id="settleDialog" class="modal-dialog modal-settle" aria-label="收下这一季"></dialog>
+  <dialog id="confirmDialog" class="modal-dialog modal-confirm" aria-label="确认"></dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">《四季庭院》需要启用 JavaScript 才能种植。请在浏览器设置中允许 JavaScript 后重新打开。</div>
+  </noscript>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

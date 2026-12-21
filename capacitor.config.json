@@ -1,0 +1,17 @@
+{
+  "appId": "com.yinji.echowords",
+  "appName": "音记",
+  "webDir": "dist/web",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
