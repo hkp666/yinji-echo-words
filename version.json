@@ -25,10 +25,10 @@
   "android": {
     "version": "1.6.0",
     "versionCode": 10600,
-    "file": "Yinji-1.6.0.apk",
+    "file": "Yinji-android.apk",
     "bytes": 137799808,
     "sha256": "5737da975e1cf00a382b86c3da2ea8648c31a8da5f03566ab98dce7b0bf62afe",
-    "url": "https://github.com/hkp666/yinji-echo-words/releases/download/v1.6.0/Yinji-1.6.0.apk",
+    "url": "https://github.com/hkp666/yinji-echo-words/releases/download/v1.6.0/Yinji-android.apk",
     "latestUrl": "https://github.com/hkp666/yinji-echo-words/releases/latest/download/Yinji-android.apk"
   },
   "repo": {

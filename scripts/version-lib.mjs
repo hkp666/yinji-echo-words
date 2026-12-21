@@ -231,10 +231,10 @@ export async function buildManifest({ buildId, notes } = {}) {
     manifest.android = {
       version: apk.version,
       versionCode: toVersionCode(apk.version),
-      file: apk.name,
+      file: 'Yinji-android.apk',
       bytes: apk.bytes,
       sha256: await sha256File(apk.file),
-      url: githubReleaseUrl(config, apk.version, apk.name) || `./release/${apk.name}`,
+      url: githubReleaseUrl(config, apk.version, 'Yinji-android.apk') || `./release/${apk.name}`,
       latestUrl: githubLatestAssetUrl(config, 'Yinji-android.apk') || `./release/${apk.name}`,
     };
   }

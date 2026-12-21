@@ -46,6 +46,23 @@ npm run release
 
 `npm run release` 只做五件事：跑测试 → 同步版本 → `git commit` → 打 `v<版本>` tag → `git push --follow-tags`。它不会替你写更新说明，也不会改代码。
 
+### Android 安装包
+
+`npm run release` 之后，Android 用户要拿到新版还需要手动补一步：
+
+1. 本地构建 APK，把产物放到 `release/Yinji-<版本>.apk`（例如 `release/Yinji-1.6.0.apk`）。
+2. 把 APK 上传到该版本对应的 GitHub Release，文件名用固定的 `Yinji-android.apk`（客户端下载地址不跟版本号变化）。
+3. 重新同步清单并推送，让线上 `version.json` 指向新包。保留当前构建号，避免同一版本被重复提示更新：
+
+   ```bash
+   RELEASED_AT=<原 releasedAt> node scripts/sync-version.mjs --build-id <原 buildId>
+   git add version.json yinji/version.js sw.js
+   git commit -m "chore: 更新 Android 安装包信息"
+   git push origin main
+   ```
+
+4. 确认该 Release 是 GitHub 的 Latest release（`make_latest=true`），这样 `releases/latest/download/Yinji-android.apk` 才指向新包。
+
 想先看要发生什么：`npm run release -- --dry-run`；只想提交打 tag 不想推：`npm run release -- --no-push`。
 
 ## 客户端怎么知道自己旧了

@@ -83,8 +83,17 @@ pnpm run release                  # 跑测试、同步版本、提交、打 tag�
 
 **安装包（APK）不在 CI 里构建**——签名材料不入库。本地构建好后手动上传：
 
-- Release 页面 → 对应 tag → **Edit** → 拖入 APK → **把文件名改成 `Yinji-android.apk`**
-- 客户端读的是固定地址 `https://github.com/<owner>/<repo>/releases/latest/download/Yinji-android.apk`，所以文件名必须一致，不用跟版本号
+- 把构建好的 APK 放到 `release/Yinji-<版本>.apk`（例如 `release/Yinji-1.6.0.apk`），然后上传到 Release 页面 → 对应 tag → **Edit** → 拖入 APK → **把文件名改成 `Yinji-android.apk`**
+- 上传后重新生成线上清单，让 `version.json` 带上这个 APK 的版本、大小和 SHA-256。**保留当前构建号**，否则同一版本会被当成新构建再提示一次更新：
+
+  ```bash
+  RELEASED_AT=<version.json 里的 releasedAt> node scripts/sync-version.mjs --build-id <version.json 里的 buildId>
+  git add version.json yinji/version.js sw.js
+  git commit -m "chore: 更新 Android 安装包信息"
+  git push origin main
+  ```
+
+- 客户端读的是固定地址 `https://github.com/<owner>/<repo>/releases/latest/download/Yinji-android.apk`，所以文件名必须一致，不用跟版本号。**同时确认这个版本是 GitHub 的 Latest release**（Release 页面或 API 的 `make_latest=true`），否则 `releases/latest/...` 可能仍指向旧版本。
 
 ## 6. 权限与常见问题
 
